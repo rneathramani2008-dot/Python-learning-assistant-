@@ -1,0 +1,173 @@
+import random
+import json
+import os
+
+# Load progress
+if os.path.exists("progress.json"):
+    with open("progress.json", "r") as file:
+        progress = json.load(file)
+else:
+    progress = {
+        "lessons_completed": 0,
+        "problems_solved": 0
+    }
+
+python_topics = {
+    "python": "Python is a programming language used for web development, AI, data science and more.",
+    "variable": "A variable stores data.",
+    "loop": "A loop repeats a block of code.",
+    "function": "A function is a reusable block of code.",
+    "list": "A list stores multiple values.",
+    "tuple": "A tuple is an immutable collection.",
+    "dictionary": "A dictionary stores key-value pairs.",
+    "class": "A class is a blueprint for creating objects.",
+    "object": "An object is an instance of a class.",
+    "if else": "if else is used to make decisions in a program.",
+    "while loop": "A while loop repeats code as long as a condition is true.",
+    "for loop": "A for loop is used to iterate through a sequence of items.",
+    "string": "A string is a sequence of characters enclosed in quotes.",
+    "set": "A set is a collection of unique values.",
+    "file handling": "File handling is used to read from and write to files.",
+    "exception handling": "Exception handling helps manage errors without stopping the program.",
+    "inheritance": "Inheritance allows a class to reuse properties and methods of another class.",
+    "polymorphism": "Polymorphism allows the same method name to behave differently for different objects.",
+    "encapsulation": "Encapsulation protects data by restricting direct access to it.",
+    "recursion": "Recursion is when a function calls itself.",
+    "lambda": "A lambda function is a small anonymous function written in one line.",
+    "modules": "Modules are Python files that contain reusable code."
+}
+
+roadmap = [
+    "Day 1 - Variables",
+    "Day 2 - Data Types",
+    "Day 3 - Operators",
+    "Day 4 - Conditions",
+    "Day 5 - Loops",
+    "Day 6 - Functions",
+    "Day 7 - Lists",
+    "Day 8 - Dictionaries",
+    "Day 9 - File Handling",
+    "Day 10 - OOP"
+]
+
+easy = [
+    "Print Hello World",
+    "Check Even or Odd",
+    "Find Largest Number"
+]
+
+medium = [
+    "Reverse a String",
+    "Count Vowels in a String",
+    "Find Factorial of a Number"
+]
+
+hard = [
+    "Implement Binary Search",
+    "Check Palindrome using Functions",
+    "Create a Student Management System"
+]
+
+while True:
+
+    print("\n===== Python Learning Assistant =====")
+    print("1. Ask Python Question")
+    print("2. Get Exercise")
+    print("3. View Roadmap")
+    print("4. Track Progress")
+    print("5. Resume Helper")
+    print("6. LinkedIn Post Generator")
+    print("7. Exit")
+
+    choice = input("\nEnter choice: ")
+
+    if choice == "1":
+
+        question = input("Ask a Python topic: ").lower()
+
+        found = False
+
+        for topic in python_topics:
+            if topic in question:
+                print("\nAnswer:")
+                print(python_topics[topic])
+                found = True
+                break
+
+        if not found:
+            print("\nSorry, I don't know that topic yet.")
+
+    elif choice == "2":
+
+        print("\nSelect Difficulty")
+        print("1. Easy")
+        print("2. Medium")
+        print("3. Hard")
+
+        level = input("Choose difficulty: ")
+
+        if level == "1":
+            exercise = random.choice(easy)
+
+        elif level == "2":
+            exercise = random.choice(medium)
+
+        elif level == "3":
+            exercise = random.choice(hard)
+
+        else:
+            print("Invalid difficulty")
+            continue
+
+        print("\nExercise:")
+        print(exercise)
+
+        completed = input("\nCompleted? (yes/no): ")
+
+        if completed.lower() == "yes":
+            progress["problems_solved"] += 1
+
+            with open("progress.json", "w") as file:
+                json.dump(progress, file)
+
+            print("Progress saved!")
+
+    elif choice == "3":
+
+        print("\n=== Python Roadmap ===")
+
+        for day in roadmap:
+            print(day)
+
+    elif choice == "4":
+
+        print("\n=== Progress ===")
+        print("Lessons Completed:", progress["lessons_completed"])
+        print("Problems Solved:", progress["problems_solved"])
+
+    elif choice == "5":
+
+        project = input("Enter Project Name: ")
+
+        print("\nResume Description:")
+        print(
+            f"Developed {project} using Python and problem-solving skills."
+        )
+
+    elif choice == "6":
+
+        achievement = input("Enter Achievement: ")
+
+        print("\nLinkedIn Post:")
+        print(
+            f"Excited to share that I completed {achievement}. "
+            f"This helped me improve my Python programming and problem-solving skills."
+        )
+
+    elif choice == "7":
+
+        print("Goodbye!")
+        break
+
+    else:
+        print("Invalid choice. Please try again.")
